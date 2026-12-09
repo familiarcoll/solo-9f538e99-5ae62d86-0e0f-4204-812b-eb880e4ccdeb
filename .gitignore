@@ -1,0 +1,27 @@
+# Local toolchain bootstrap (Icarus/Yosys debs extracted + local Python libs).
+.tools/
+
+# Simulation/build artifacts.
+build/
+*.vvp
+*.vcd
+*.fst
+
+# Logs: ignore transient ones, keep the committed Yosys synthesis log.
+*.log
+!reports/yosys_synth.log
+
+# Python.
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+
+# Editor/OS.
+.vscode/
+.idea/
+.DS_Store
+
+# Per-request API run workdirs (if kept).
+reports/runs/

@@ -1,0 +1,23 @@
+services:
+  adc-bench-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: adc-bench-api:1.0.0
+    container_name: adc-bench-api
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    environment:
+      # Tools are installed on PATH in the image; these overrides are only
+      # needed for unusual deployments.
+      IVERILOG_BIN: /usr/bin/iverilog
+      VVP_BIN: /usr/bin/vvp
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 8s
+    # Run the key-scenario suite inside the same image instead of the server:
+    #   docker compose run --rm adc-bench-api python3 scripts/verify_scenarios.py

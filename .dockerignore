@@ -1,0 +1,16 @@
+# Local user-local toolchain bootstrap (not needed inside the image).
+.tools/
+# VCS/Icarus build artifacts and per-request temp workdirs.
+build/
+**/__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+# Git metadata.
+.git/
+# Editor/OS noise.
+.vscode/
+.idea/
+.DS_Store
+# Large transient run logs if any.
+reports/runs/

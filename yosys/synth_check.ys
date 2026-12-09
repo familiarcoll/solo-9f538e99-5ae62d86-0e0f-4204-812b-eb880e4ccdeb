@@ -1,0 +1,8 @@
+# Yosys synthesis + unexpected-latch check for adc_sample_ctrl.
+# Run via scripts/synth_check.sh (which also evaluates the log).
+read_verilog rtl/adc_sample_ctrl.v
+hierarchy -top adc_sample_ctrl
+synth -top adc_sample_ctrl
+check
+write_verilog -noattr reports/adc_sample_ctrl_synth.v
+stat

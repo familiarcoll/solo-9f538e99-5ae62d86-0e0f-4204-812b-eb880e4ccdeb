@@ -1,0 +1,95 @@
+==============================================================================
+Scenario 1: canonical sample across timing matrix
+==============================================================================
+
+[default] adc_delay=4 reader_stall=2
+  PASS runner reports ok (elapsed 0.03s)
+  PASS total discarded == 4 (got 4)
+  PASS deliveries 2/2 (got {'ch0': 2, 'ch1': 2, 'total': 4})
+  PASS accepted 2/2 (got {'ch0': 2, 'ch1': 2})
+  PASS fairness <=2 with max=2
+  PASS all 7 parsed/TB checks pass
+  PASS first-request issue->delivery cycles positive: {'ch0': 17, 'ch1': 34}
+  PASS default timing latencies exactly ch0=17 ch1=34 (got {'ch0': 17, 'ch1': 34})
+  PASS trace cycles=79
+
+[fast_zero] adc_delay=0 reader_stall=0
+  PASS runner reports ok (elapsed 0.02s)
+  PASS total discarded == 4 (got 4)
+  PASS deliveries 2/2 (got {'ch0': 2, 'ch1': 2, 'total': 4})
+  PASS accepted 2/2 (got {'ch0': 2, 'ch1': 2})
+  PASS fairness <=2 with max=2
+  PASS all 7 parsed/TB checks pass
+  PASS first-request issue->delivery cycles positive: {'ch0': 9, 'ch1': 18}
+  PASS trace cycles=47
+
+[delay1_stall0] adc_delay=1 reader_stall=0
+  PASS runner reports ok (elapsed 0.02s)
+  PASS total discarded == 4 (got 4)
+  PASS deliveries 2/2 (got {'ch0': 2, 'ch1': 2, 'total': 4})
+  PASS accepted 2/2 (got {'ch0': 2, 'ch1': 2})
+  PASS fairness <=2 with max=2
+  PASS all 7 parsed/TB checks pass
+  PASS first-request issue->delivery cycles positive: {'ch0': 9, 'ch1': 18}
+  PASS trace cycles=47
+
+[small] adc_delay=3 reader_stall=1
+  PASS runner reports ok (elapsed 0.03s)
+  PASS total discarded == 4 (got 4)
+  PASS deliveries 2/2 (got {'ch0': 2, 'ch1': 2, 'total': 4})
+  PASS accepted 2/2 (got {'ch0': 2, 'ch1': 2})
+  PASS fairness <=2 with max=2
+  PASS all 7 parsed/TB checks pass
+  PASS first-request issue->delivery cycles positive: {'ch0': 14, 'ch1': 28}
+  PASS trace cycles=67
+
+[medium] adc_delay=10 reader_stall=5
+  PASS runner reports ok (elapsed 0.03s)
+  PASS total discarded == 4 (got 4)
+  PASS deliveries 2/2 (got {'ch0': 2, 'ch1': 2, 'total': 4})
+  PASS accepted 2/2 (got {'ch0': 2, 'ch1': 2})
+  PASS fairness <=2 with max=2
+  PASS all 7 parsed/TB checks pass
+  PASS first-request issue->delivery cycles positive: {'ch0': 32, 'ch1': 64}
+  PASS trace cycles=139
+
+[long] adc_delay=50 reader_stall=20
+  PASS runner reports ok (elapsed 0.04s)
+  PASS total discarded == 4 (got 4)
+  PASS deliveries 2/2 (got {'ch0': 2, 'ch1': 2, 'total': 4})
+  PASS accepted 2/2 (got {'ch0': 2, 'ch1': 2})
+  PASS fairness <=2 with max=2
+  PASS all 7 parsed/TB checks pass
+  PASS first-request issue->delivery cycles positive: {'ch0': 127, 'ch1': 254}
+  PASS trace cycles=519
+
+[very_long] adc_delay=100 reader_stall=100
+  PASS runner reports ok (elapsed 0.07s)
+  PASS total discarded == 4 (got 4)
+  PASS deliveries 2/2 (got {'ch0': 2, 'ch1': 2, 'total': 4})
+  PASS accepted 2/2 (got {'ch0': 2, 'ch1': 2})
+  PASS fairness <=2 with max=2
+  PASS all 7 parsed/TB checks pass
+  PASS first-request issue->delivery cycles positive: {'ch0': 307, 'ch1': 614}
+  PASS trace cycles=1239
+  PASS long timing (1239 cyc) slower than fast (47 cyc)
+
+==============================================================================
+Scenario 2: asymmetric skewed traffic (ch0 x4, ch1 x2 after ch0 d1)
+==============================================================================
+  PASS asym run ok
+  PASS asym discarded == 5 (got 5)
+  PASS asym deliveries 4/2 (got {'ch0': 4, 'ch1': 2, 'total': 6})
+  PASS asym accepted 4/2 (got {'ch0': 4, 'ch1': 2})
+  PASS asym fairness max=2 pass
+  PASS asym all checks pass: []
+
+==============================================================================
+Scenario 3: Yosys synthesis latch check
+==============================================================================
+  PASS synth_check.sh rc=0 latch-free (s)
+
+==============================================================================
+ALL KEY SCENARIOS PASSED
+Artifacts: reports/scenario_results.json, reports/verification_report.md,
+           reports/sample_default_response.json, reports/asym_result.json

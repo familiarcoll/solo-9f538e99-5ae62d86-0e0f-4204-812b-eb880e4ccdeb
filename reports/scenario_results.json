@@ -1,0 +1,294 @@
+{
+  "started_utc": "2026-12-08T16:26:46.775800+00:00",
+  "finished_utc": "2026-12-08T16:26:47.532282+00:00",
+  "matrix": [
+    {
+      "label": "default",
+      "adc_delay": 4,
+      "reader_stall": 2,
+      "ok": true,
+      "cycles_total": 79,
+      "discarded_total": 4,
+      "deliveries": {
+        "ch0": 2,
+        "ch1": 2,
+        "total": 4
+      },
+      "first_latency_cycles": {
+        "ch0": 17,
+        "ch1": 34
+      },
+      "fairness_max_other": 2,
+      "fairness_pass": true,
+      "all_checks_pass": true,
+      "elapsed_sec": 0.019
+    },
+    {
+      "label": "fast_zero",
+      "adc_delay": 0,
+      "reader_stall": 0,
+      "ok": true,
+      "cycles_total": 47,
+      "discarded_total": 4,
+      "deliveries": {
+        "ch0": 2,
+        "ch1": 2,
+        "total": 4
+      },
+      "first_latency_cycles": {
+        "ch0": 9,
+        "ch1": 18
+      },
+      "fairness_max_other": 2,
+      "fairness_pass": true,
+      "all_checks_pass": true,
+      "elapsed_sec": 0.016
+    },
+    {
+      "label": "delay1_stall0",
+      "adc_delay": 1,
+      "reader_stall": 0,
+      "ok": true,
+      "cycles_total": 47,
+      "discarded_total": 4,
+      "deliveries": {
+        "ch0": 2,
+        "ch1": 2,
+        "total": 4
+      },
+      "first_latency_cycles": {
+        "ch0": 9,
+        "ch1": 18
+      },
+      "fairness_max_other": 2,
+      "fairness_pass": true,
+      "all_checks_pass": true,
+      "elapsed_sec": 0.019
+    },
+    {
+      "label": "small",
+      "adc_delay": 3,
+      "reader_stall": 1,
+      "ok": true,
+      "cycles_total": 67,
+      "discarded_total": 4,
+      "deliveries": {
+        "ch0": 2,
+        "ch1": 2,
+        "total": 4
+      },
+      "first_latency_cycles": {
+        "ch0": 14,
+        "ch1": 28
+      },
+      "fairness_max_other": 2,
+      "fairness_pass": true,
+      "all_checks_pass": true,
+      "elapsed_sec": 0.023
+    },
+    {
+      "label": "medium",
+      "adc_delay": 10,
+      "reader_stall": 5,
+      "ok": true,
+      "cycles_total": 139,
+      "discarded_total": 4,
+      "deliveries": {
+        "ch0": 2,
+        "ch1": 2,
+        "total": 4
+      },
+      "first_latency_cycles": {
+        "ch0": 32,
+        "ch1": 64
+      },
+      "fairness_max_other": 2,
+      "fairness_pass": true,
+      "all_checks_pass": true,
+      "elapsed_sec": 0.024
+    },
+    {
+      "label": "long",
+      "adc_delay": 50,
+      "reader_stall": 20,
+      "ok": true,
+      "cycles_total": 519,
+      "discarded_total": 4,
+      "deliveries": {
+        "ch0": 2,
+        "ch1": 2,
+        "total": 4
+      },
+      "first_latency_cycles": {
+        "ch0": 127,
+        "ch1": 254
+      },
+      "fairness_max_other": 2,
+      "fairness_pass": true,
+      "all_checks_pass": true,
+      "elapsed_sec": 0.029
+    },
+    {
+      "label": "very_long",
+      "adc_delay": 100,
+      "reader_stall": 100,
+      "ok": true,
+      "cycles_total": 1239,
+      "discarded_total": 4,
+      "deliveries": {
+        "ch0": 2,
+        "ch1": 2,
+        "total": 4
+      },
+      "first_latency_cycles": {
+        "ch0": 307,
+        "ch1": 614
+      },
+      "fairness_max_other": 2,
+      "fairness_pass": true,
+      "all_checks_pass": true,
+      "elapsed_sec": 0.039
+    }
+  ],
+  "asymmetric": {
+    "cycles_total": 107,
+    "discarded_total": 5,
+    "deliveries": {
+      "ch0": 4,
+      "ch1": 2,
+      "total": 6
+    },
+    "requests_accepted": {
+      "ch0": 4,
+      "ch1": 2
+    },
+    "checks": [
+      {
+        "name": "asym_acks",
+        "pass": true,
+        "detail": "ack0=4,ack1=2"
+      },
+      {
+        "name": "asym_deliveries",
+        "pass": true,
+        "detail": "ch0=4,ch1=2"
+      },
+      {
+        "name": "asym_discards_five",
+        "pass": true,
+        "detail": "disc=5,dut=5"
+      },
+      {
+        "name": "asym_no_pending",
+        "pass": true,
+        "detail": "a0s0=4/4,a1s1=2/2"
+      },
+      {
+        "name": "fairness_bound_other_channel_at_most_2",
+        "pass": true,
+        "detail": "max_other_deliveries=2, pairs=6"
+      },
+      {
+        "name": "delivery_data_matches_adc_conversion",
+        "pass": true,
+        "detail": "mismatches=0"
+      },
+      {
+        "name": "simulation_end_marker_ok",
+        "pass": true,
+        "detail": "{'result': 'OK', 'cyc': 107, 'ack0': 4, 'ack1': 2, 'deliv': 6, 'disc': 5}"
+      }
+    ],
+    "fairness": {
+      "rule": "From a channel's request beat to its paired next delivery, the other channel delivers at most 2 samples.",
+      "limit": 2,
+      "pass": true,
+      "max_other_deliveries": 2,
+      "first_request_view": {
+        "ch0": {
+          "other_channel": 1,
+          "other_deliveries_between_issue_and_first_delivery": 0,
+          "limit": 2,
+          "pass": true
+        },
+        "ch1": {
+          "other_channel": 0,
+          "other_deliveries_between_issue_and_first_delivery": 1,
+          "limit": 2,
+          "pass": true
+        }
+      },
+      "per_request_pairs": [
+        {
+          "channel": 0,
+          "request_beat": 1,
+          "request_cycle": 6,
+          "delivery_cycle": 23,
+          "other_channel": 1,
+          "other_deliveries_in_interval": 0,
+          "limit": 2,
+          "pass": true
+        },
+        {
+          "channel": 0,
+          "request_beat": 2,
+          "request_cycle": 7,
+          "delivery_cycle": 34,
+          "other_channel": 1,
+          "other_deliveries_in_interval": 0,
+          "limit": 2,
+          "pass": true
+        },
+        {
+          "channel": 0,
+          "request_beat": 3,
+          "request_cycle": 8,
+          "delivery_cycle": 68,
+          "other_channel": 1,
+          "other_deliveries_in_interval": 1,
+          "limit": 2,
+          "pass": true
+        },
+        {
+          "channel": 0,
+          "request_beat": 4,
+          "request_cycle": 9,
+          "delivery_cycle": 102,
+          "other_channel": 1,
+          "other_deliveries_in_interval": 2,
+          "limit": 2,
+          "pass": true
+        },
+        {
+          "channel": 1,
+          "request_beat": 1,
+          "request_cycle": 24,
+          "delivery_cycle": 51,
+          "other_channel": 0,
+          "other_deliveries_in_interval": 1,
+          "limit": 2,
+          "pass": true
+        },
+        {
+          "channel": 1,
+          "request_beat": 2,
+          "request_cycle": 25,
+          "delivery_cycle": 85,
+          "other_channel": 0,
+          "other_deliveries_in_interval": 2,
+          "limit": 2,
+          "pass": true
+        }
+      ]
+    }
+  },
+  "yosys": {
+    "rc": 0,
+    "pass": true,
+    "stdout_tail": "[PASS] no $latch / $_DLATCH_* cells in stat output\n[PASS] no 'latch inferred' warnings (2 'No latch inferred' notes)\n[INFO] edge-sensitive flip-flop cells counted in stat: 85\n    $_SDFFE_PP0P_: 84\n    $_SDFF_PP0_: 1\nRESULT: PASS — no unexpected latches",
+    "latch_free": true,
+    "check_problems_zero": true
+  },
+  "failures": [],
+  "overall_pass": true
+}

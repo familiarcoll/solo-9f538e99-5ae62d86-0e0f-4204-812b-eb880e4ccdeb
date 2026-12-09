@@ -1,0 +1,324 @@
+{
+  "summary": {
+    "cycles_total": 107,
+    "discarded_total": 5,
+    "deliveries": {
+      "ch0": 4,
+      "ch1": 2,
+      "total": 6
+    },
+    "requests_accepted": {
+      "ch0": 4,
+      "ch1": 2
+    },
+    "checks": [
+      {
+        "name": "asym_acks",
+        "pass": true,
+        "detail": "ack0=4,ack1=2"
+      },
+      {
+        "name": "asym_deliveries",
+        "pass": true,
+        "detail": "ch0=4,ch1=2"
+      },
+      {
+        "name": "asym_discards_five",
+        "pass": true,
+        "detail": "disc=5,dut=5"
+      },
+      {
+        "name": "asym_no_pending",
+        "pass": true,
+        "detail": "a0s0=4/4,a1s1=2/2"
+      },
+      {
+        "name": "fairness_bound_other_channel_at_most_2",
+        "pass": true,
+        "detail": "max_other_deliveries=2, pairs=6"
+      },
+      {
+        "name": "delivery_data_matches_adc_conversion",
+        "pass": true,
+        "detail": "mismatches=0"
+      },
+      {
+        "name": "simulation_end_marker_ok",
+        "pass": true,
+        "detail": "{'result': 'OK', 'cyc': 107, 'ack0': 4, 'ack1': 2, 'deliv': 6, 'disc': 5}"
+      }
+    ],
+    "fairness": {
+      "rule": "From a channel's request beat to its paired next delivery, the other channel delivers at most 2 samples.",
+      "limit": 2,
+      "pass": true,
+      "max_other_deliveries": 2,
+      "first_request_view": {
+        "ch0": {
+          "other_channel": 1,
+          "other_deliveries_between_issue_and_first_delivery": 0,
+          "limit": 2,
+          "pass": true
+        },
+        "ch1": {
+          "other_channel": 0,
+          "other_deliveries_between_issue_and_first_delivery": 1,
+          "limit": 2,
+          "pass": true
+        }
+      },
+      "per_request_pairs": [
+        {
+          "channel": 0,
+          "request_beat": 1,
+          "request_cycle": 6,
+          "delivery_cycle": 23,
+          "other_channel": 1,
+          "other_deliveries_in_interval": 0,
+          "limit": 2,
+          "pass": true
+        },
+        {
+          "channel": 0,
+          "request_beat": 2,
+          "request_cycle": 7,
+          "delivery_cycle": 34,
+          "other_channel": 1,
+          "other_deliveries_in_interval": 0,
+          "limit": 2,
+          "pass": true
+        },
+        {
+          "channel": 0,
+          "request_beat": 3,
+          "request_cycle": 8,
+          "delivery_cycle": 68,
+          "other_channel": 1,
+          "other_deliveries_in_interval": 1,
+          "limit": 2,
+          "pass": true
+        },
+        {
+          "channel": 0,
+          "request_beat": 4,
+          "request_cycle": 9,
+          "delivery_cycle": 102,
+          "other_channel": 1,
+          "other_deliveries_in_interval": 2,
+          "limit": 2,
+          "pass": true
+        },
+        {
+          "channel": 1,
+          "request_beat": 1,
+          "request_cycle": 24,
+          "delivery_cycle": 51,
+          "other_channel": 0,
+          "other_deliveries_in_interval": 1,
+          "limit": 2,
+          "pass": true
+        },
+        {
+          "channel": 1,
+          "request_beat": 2,
+          "request_cycle": 25,
+          "delivery_cycle": 85,
+          "other_channel": 0,
+          "other_deliveries_in_interval": 2,
+          "limit": 2,
+          "pass": true
+        }
+      ]
+    }
+  },
+  "conversions": [
+    {
+      "seq": 1,
+      "channel": 0,
+      "start_cycle": 8,
+      "done_cycle": 13,
+      "latency_cycles": 5,
+      "discarded": true,
+      "data_hex": "4C1",
+      "data_dec": 1217
+    },
+    {
+      "seq": 2,
+      "channel": 0,
+      "start_cycle": 14,
+      "done_cycle": 19,
+      "latency_cycles": 5,
+      "discarded": false,
+      "data_hex": "4D2",
+      "data_dec": 1234
+    },
+    {
+      "seq": 3,
+      "channel": 0,
+      "start_cycle": 25,
+      "done_cycle": 30,
+      "latency_cycles": 5,
+      "discarded": false,
+      "data_hex": "4E3",
+      "data_dec": 1251
+    },
+    {
+      "seq": 4,
+      "channel": 1,
+      "start_cycle": 36,
+      "done_cycle": 41,
+      "latency_cycles": 5,
+      "discarded": true,
+      "data_hex": "9D4",
+      "data_dec": 2516
+    },
+    {
+      "seq": 5,
+      "channel": 1,
+      "start_cycle": 42,
+      "done_cycle": 47,
+      "latency_cycles": 5,
+      "discarded": false,
+      "data_hex": "9F1",
+      "data_dec": 2545
+    },
+    {
+      "seq": 6,
+      "channel": 0,
+      "start_cycle": 53,
+      "done_cycle": 58,
+      "latency_cycles": 5,
+      "discarded": true,
+      "data_hex": "516",
+      "data_dec": 1302
+    },
+    {
+      "seq": 7,
+      "channel": 0,
+      "start_cycle": 59,
+      "done_cycle": 64,
+      "latency_cycles": 5,
+      "discarded": false,
+      "data_hex": "527",
+      "data_dec": 1319
+    },
+    {
+      "seq": 8,
+      "channel": 1,
+      "start_cycle": 70,
+      "done_cycle": 75,
+      "latency_cycles": 5,
+      "discarded": true,
+      "data_hex": "A48",
+      "data_dec": 2632
+    },
+    {
+      "seq": 9,
+      "channel": 1,
+      "start_cycle": 76,
+      "done_cycle": 81,
+      "latency_cycles": 5,
+      "discarded": false,
+      "data_hex": "A65",
+      "data_dec": 2661
+    },
+    {
+      "seq": 10,
+      "channel": 0,
+      "start_cycle": 87,
+      "done_cycle": 92,
+      "latency_cycles": 5,
+      "discarded": true,
+      "data_hex": "55A",
+      "data_dec": 1370
+    },
+    {
+      "seq": 11,
+      "channel": 0,
+      "start_cycle": 93,
+      "done_cycle": 98,
+      "latency_cycles": 5,
+      "discarded": false,
+      "data_hex": "56B",
+      "data_dec": 1387
+    }
+  ],
+  "handshakes": {
+    "request": [
+      {
+        "cycle": 6,
+        "channel": 0,
+        "beat": 1
+      },
+      {
+        "cycle": 7,
+        "channel": 0,
+        "beat": 2
+      },
+      {
+        "cycle": 8,
+        "channel": 0,
+        "beat": 3
+      },
+      {
+        "cycle": 9,
+        "channel": 0,
+        "beat": 4
+      },
+      {
+        "cycle": 24,
+        "channel": 1,
+        "beat": 1
+      },
+      {
+        "cycle": 25,
+        "channel": 1,
+        "beat": 2
+      }
+    ],
+    "read": [
+      {
+        "cycle": 23,
+        "channel": 0,
+        "data_hex": "4D2",
+        "data_dec": 1234,
+        "delivery_beat": 1
+      },
+      {
+        "cycle": 34,
+        "channel": 0,
+        "data_hex": "4E3",
+        "data_dec": 1251,
+        "delivery_beat": 2
+      },
+      {
+        "cycle": 51,
+        "channel": 1,
+        "data_hex": "9F1",
+        "data_dec": 2545,
+        "delivery_beat": 3
+      },
+      {
+        "cycle": 68,
+        "channel": 0,
+        "data_hex": "527",
+        "data_dec": 1319,
+        "delivery_beat": 4
+      },
+      {
+        "cycle": 85,
+        "channel": 1,
+        "data_hex": "A65",
+        "data_dec": 2661,
+        "delivery_beat": 5
+      },
+      {
+        "cycle": 102,
+        "channel": 0,
+        "data_hex": "56B",
+        "data_dec": 1387,
+        "delivery_beat": 6
+      }
+    ]
+  }
+}
