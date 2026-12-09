@@ -24,10 +24,14 @@ fi
 if [[ -z "${VVP:-}" ]] && command -v vvp >/dev/null 2>&1; then
   VVP="$(command -v vvp)"
 fi
+# The FHS-shaped relocated prefix resolves iverilog's hardcoded module path.
+IVLROOT_BIN="${REPO_ROOT}/.tools/ivlroot/usr/bin"
 LOCAL_BIN="${REPO_ROOT}/.tools/eda/usr/bin"
+[[ -x "${IVLROOT_BIN}/iverilog" ]] && IVERILOG="${IVERILOG:-${IVLROOT_BIN}/iverilog}"
+[[ -x "${IVLROOT_BIN}/vvp" ]]       && VVP="${VVP:-${IVLROOT_BIN}/vvp}"
 [[ -x "${LOCAL_BIN}/iverilog" ]] && IVERILOG="${IVERILOG:-${LOCAL_BIN}/iverilog}"
 [[ -x "${LOCAL_BIN}/vvp" ]]       && VVP="${VVP:-${LOCAL_BIN}/vvp}"
-export PATH="${LOCAL_BIN}:${PATH}"
+export PATH="${IVLROOT_BIN}:${LOCAL_BIN}:${PATH}"
 export LD_LIBRARY_PATH="${REPO_ROOT}/.tools/eda/usr/lib/x86_64-linux-gnu:${REPO_ROOT}/.tools/eda/usr/lib:${LD_LIBRARY_PATH:-}"
 
 WORKDIR="$(mktemp -d)"

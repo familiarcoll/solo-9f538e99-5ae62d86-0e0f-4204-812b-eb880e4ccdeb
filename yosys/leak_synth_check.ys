@@ -1,0 +1,8 @@
+# Yosys synthesis + unexpected-latch check for leak_measure_ctrl.
+# Run via scripts/synth_check.sh (which also evaluates the log).
+read_verilog rtl/leak_measure_ctrl.v
+hierarchy -top leak_measure_ctrl
+synth -top leak_measure_ctrl
+check
+write_verilog -noattr reports/leak_measure_ctrl_synth.v
+stat

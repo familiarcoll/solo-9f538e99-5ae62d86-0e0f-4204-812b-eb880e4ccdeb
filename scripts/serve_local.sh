@@ -11,7 +11,13 @@ cd "${REPO_ROOT}"
 
 PORT="${PORT:-8000}"
 
-# Local Icarus/Yosys prefix (build sandbox only).
+# Local Icarus/Yosys prefix (build sandbox only).  The extracted Debian
+# iverilog derives its module dir from /proc/self/exe, so the FHS-shaped
+# .tools/ivlroot prefix (binaries copied, ivl/ symlinked) must precede the
+# raw .tools/eda prefix; harmless when either directory is absent.
+if [[ -d "${REPO_ROOT}/.tools/ivlroot/usr/bin" ]]; then
+  export PATH="${REPO_ROOT}/.tools/ivlroot/usr/bin:${PATH}"
+fi
 if [[ -d "${REPO_ROOT}/.tools/eda/usr/bin" ]]; then
   export PATH="${REPO_ROOT}/.tools/eda/usr/bin:${PATH}"
   export LD_LIBRARY_PATH="${REPO_ROOT}/.tools/eda/usr/lib/x86_64-linux-gnu:${REPO_ROOT}/.tools/eda/usr/lib:${LD_LIBRARY_PATH:-}"

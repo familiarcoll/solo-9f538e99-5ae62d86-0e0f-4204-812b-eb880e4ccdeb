@@ -9,6 +9,98 @@
 
 ---
 
+# 增补：漏电测量模式（2026-12-09）
+
+在**不改动**已交付 `adc_sample_ctrl.v` 与原 `/api/run` 的前提下，新增独立的
+漏电测量模式：一笔测量采集**四个有效电流（ch1）原码并给出精确平均值**，
+支持测量中插入**单笔电压巡检**，原接口与容器化方式保持可用。
+
+## A. 新增 RTL：`rtl/leak_measure_ctrl.v`
+
+- 单时钟/同步高有效复位，单 `always @(posedge clk)` 时序块，所有寄存器在
+  复位分支与每个 FSM 分支均有赋值；Yosys 综合 **0 锁存器**、check 0 problems
+  （`reports/leak_yosys_synth.log`，322 cells，仅 `$_SDFF*` 边沿触发器）。
+- FSM：`S_IDLE → S_C_DISC（电流弃样）→ S_C_REAL（电流有效）⇄ S_V_REAL
+  （巡检电压有效）`。
+- **ADC 转换不重叠**：每次 `adc_start` 都在上一笔 `adc_valid` 之后发出；
+  TB 与解析器双重核对 start_cycle 严格晚于上一笔 done_cycle。
+- **弃样**：测量的首次选通（电流）必弃；巡检回到电流后的首个电流转换因
+  换路必弃。电压通道在一次测量中只被选通一次、只做一笔有效转换，故无
+  「第二次选通电压」需要弃样。弃样数实测为 1（无巡检/末段插入）或 2
+  （巡检后回切），由 `discard_count` 与逐笔 `discarded` 字段标出。
+- **精确平均**：14 位累加器 `sum_reg`（4×4095=16380 不溢出），输出
+  `avg_quotient = sum>>2`、`avg_remainder = sum[1:0]`，即精确值
+  `商 + 余数/4`。
+- **巡检语义**：`vreq` 单拍脉冲可在测量中任意拍到达，在当前转换边界被
+  锁存（`vreq_ack` 脉冲、`vreq_pending` 观测），不中止在途转换；已累积的
+  电流样本全部保留并计入平均。每笔测量最多一次巡检（`patrol_seen` 粘滞，
+  后续脉冲忽略）；空闲时的脉冲忽略。第 4 个电流转换期间到达的巡检仍先
+  服务（`finish_after_volt`），电压有效后直接结束，不多跑第 5 次电流转换。
+
+## B. 新增仿真：`sim/leak_adc_model.v`、`sim/tb_leak.v`
+
+- ADC 模型本地镜像 DUT 弃样判定；电流有效转换按 `+i0..+i3` 顺序返回四个
+  API 原码（弃样不消耗原码），电压有效转换返回确定性 `0x500+13*k`。
+- TB plusarg：`+adc_delay=`（0..4）、`+vreq_cycle=`（相对测量开始的巡检
+  请求拍，1 起算；0=不巡检）、`+i0..+i3=`。输出 `@@L*` 行协议：逐拍
+  `@@LCYC`、转换 `@@LCSTART/@@LCDONE`（含 `disc` 弃样标注）、电流样本
+  `@@LCSAMP`、巡检 `@@LVREQ/@@LVREQACK/@@LVDONE`、自检 `@@LCHECK`、
+  `@@LEND`；含 6000 拍看门狗。
+- 解析器 `app/leak_traceparse.py` 产出均值（商/余数/精确值串）、电压原码、
+  逐拍轨迹、转换与握手记录、弃样标注，并独立复核精确平均、转换不重叠、
+  巡检 ≤26 拍预算。
+
+## C. 新增 API（原 `/api/run` 完全不变）
+
+- `POST /api/leak/run`（别名 `POST /leak/run`），请求体
+  `LeakMeasureRequest{current_codes[4]（0..4095）, adc_delay（0..4，默认4）,
+  patrol_request_cycle（1..200，可空）}`；Pydantic 越界/个数不符返回 422。
+- `GET /api/leak/run?i0&i1&i2&i3&adc_delay&patrol_request_cycle` 便捷方式。
+- 响应含 `result.average{quotient,remainder,exact_value,average_x4}`、
+  `result.voltage_raw`、`patrol{request_cycle,latch_cycle,valid_cycle,
+  latency_request_to_valid_cycles,budget_cycles=26,within_budget,note}`、
+  `conversions[]`（逐笔 `discarded`）、`current_samples[]`、`handshakes{}`、
+  `cycle_trace[]`、`summary.checks[]`。巡检晚于测量结束时 HTTP 仍 200，
+  `ok=false` 且 `patrol.note` 明确标注 unserviced（不是工具失败）。
+- runner `app/leak_sim_runner.py` 复用原工具解析，并在本地沙箱优先使用
+  FHS 重定位前缀 `.tools/ivlroot`（见下条）；Docker 内系统 iverilog 直接命中。
+
+## D. 本地工具链重定位（仅沙箱，不进镜像/不入库）
+
+解压的 Debian iverilog 把模块目录硬编码为 `/usr/lib/x86_64-linux-gnu/ivl`
+且按 `/proc/self/exe` 推导相对路径，沙箱无 root 无法建系统符号链接。
+解决：在 `.tools/ivlroot/usr/{bin,x86_64-linux-gnu}` 下重建 FHS 布局
+（复制 iverilog/vvp，`ivl` 目录软链到 `.tools/eda` 实体），runner 与
+`serve_local.sh`/`Makefile`/`run_sample.sh` 让该前缀优先于 PATH。
+Docker 镜像走 apt 安装的 `/usr/bin/iverilog`，不受影响。
+
+## E. 实测结果（本沙箱真实执行，`scripts/verify_leak_scenarios.py`）
+
+- 扫描 adc_delay **0..4** × 巡检请求拍 **1..60**，共 105 个服务窗口点 +
+  无巡检/边界/20 组随机码/迟到巡检/Yosys，合计 **1031 项断言全部 PASS**。
+- **巡检请求提出 → 有效电压转换值最坏延迟**：
+
+  | adc_delay | 最坏延迟（拍） | 出现于请求拍 | 预算 26 |
+  |---:|---:|---:|:---:|
+  | 0 | 14 | 1 | PASS |
+  | 1 | 14 | 1 | PASS |
+  | 2 | 17 | 1 | PASS |
+  | 3 | 20 | 1 | PASS |
+  | 4 | **23** | 1 | PASS |
+
+  全局最坏 **23 拍 ≤ 26**，留 3 拍余量。
+- 所有场景四笔电流原码顺序恒定、`sum_raw` 恒定、精确平均正确（含
+  全 0、全 4095、余数 1/2/3 情形）；转换零重叠；迟到巡检正确标注
+  unserviced 且不产生电压转换。
+- 产物：`reports/leak_scenario_results.json`、
+  `reports/leak_verification_report.md`、`reports/leak_sample_response.json`、
+  `reports/leak_measure_ctrl_synth.v`、`reports/leak_yosys_synth.log`。
+- 复现：`make verify-leak`、`make sim-leak VC=12`、
+  `POST /api/leak/run`；原 `make verify` / `/api/run` 回归仍全 PASS。
+
+---
+
+
 ## 1. 做了什么
 
 ### 1.1 可综合 RTL：`rtl/adc_sample_ctrl.v`

@@ -1,0 +1,1791 @@
+{
+  "ok": true,
+  "params": {
+    "current_codes": [
+      100,
+      200,
+      300,
+      400
+    ],
+    "adc_delay": 4,
+    "patrol_request_cycle": 12,
+    "tb_meta": {
+      "adc_delay": 4,
+      "vreq_cycle": 12,
+      "i0": 100,
+      "i1": 200,
+      "i2": 300,
+      "i3": 400
+    }
+  },
+  "result": {
+    "sum_raw": 1000,
+    "average": {
+      "quotient": 250,
+      "remainder": 0,
+      "exact_value": "250 + 0/4",
+      "average_x4": 1000,
+      "data_hex_note": "12-bit current raw codes, decimal average"
+    },
+    "voltage_raw": {
+      "hex": "50D",
+      "dec": 1293
+    }
+  },
+  "patrol": {
+    "requested": true,
+    "request_cycle": 12,
+    "latch_cycle": 18,
+    "serviced": true,
+    "valid_cycle": 24,
+    "voltage_data_hex": "50D",
+    "voltage_data_dec": 1293,
+    "latency_request_to_valid_cycles": 12,
+    "latency_latch_to_valid_cycles": 6,
+    "budget_cycles": 26,
+    "within_budget": true,
+    "note": null
+  },
+  "summary": {
+    "cycles_total": 49,
+    "conversions_total": 7,
+    "discarded_total": 2,
+    "valid_current_samples": 4,
+    "valid_voltage_samples": 1,
+    "checks": [
+      {
+        "name": "four_valid_current_samples",
+        "pass": true,
+        "detail": "scnt=4,adc_real=4"
+      },
+      {
+        "name": "exact_average_matches_sum",
+        "pass": true,
+        "detail": "sum=1000,avg_q=250,avg_r=0,exp_q=250,exp_r=0"
+      },
+      {
+        "name": "patrol_voltage_delivered",
+        "pass": true,
+        "detail": "vv=1,exp=50d,got=50d,vreal=1"
+      },
+      {
+        "name": "discard_count_one_or_two_with_patrol",
+        "pass": true,
+        "detail": "obs=2,dut=2"
+      },
+      {
+        "name": "patrol_request_serviced",
+        "pass": true,
+        "detail": "req=12,ackcyc=18,vdone=24"
+      },
+      {
+        "name": "adc_conversions_no_overlap",
+        "pass": true,
+        "detail": "faults=0,total=7"
+      },
+      {
+        "name": "exact_average_of_four_current_codes",
+        "pass": true,
+        "detail": "accumulated=[100, 200, 300, 400], supplied=[100, 200, 300, 400]"
+      },
+      {
+        "name": "adc_conversions_never_overlap",
+        "pass": true,
+        "detail": "overlap_faults=0, conversions=7"
+      },
+      {
+        "name": "discard_first_strobe_and_every_switch",
+        "pass": true,
+        "detail": "discarded_total=2, tb_end_disc=2"
+      },
+      {
+        "name": "simulation_end_marker_ok",
+        "pass": true,
+        "detail": "{'result': 'OK', 'cyc': 49, 'sum': 1000, 'avg_q': 250, 'avg_r': 0, 'vdata': 1293, 'vvalid': 1, 'disc': 2, 'vreq_cyc': 12, 'vack_cyc': 18, 'vdone_cyc': 24}"
+      },
+      {
+        "name": "patrol_voltage_latency_le_26_cycles",
+        "pass": true,
+        "detail": "request_cycle=12, valid_cycle=24, latency=12, budget=26"
+      },
+      {
+        "name": "patrol_samples_kept_in_average",
+        "pass": true,
+        "detail": "valid_current_codes=4 after patrol"
+      }
+    ]
+  },
+  "conversions": [
+    {
+      "seq": 1,
+      "channel": 1,
+      "channel_name": "current",
+      "start_cycle": 7,
+      "done_cycle": 12,
+      "latency_cycles": 5,
+      "discarded": true,
+      "data_hex": "BAC",
+      "data_dec": 2988
+    },
+    {
+      "seq": 2,
+      "channel": 1,
+      "channel_name": "current",
+      "start_cycle": 13,
+      "done_cycle": 18,
+      "latency_cycles": 5,
+      "discarded": false,
+      "data_hex": "064",
+      "data_dec": 100
+    },
+    {
+      "seq": 3,
+      "channel": 0,
+      "channel_name": "voltage",
+      "start_cycle": 19,
+      "done_cycle": 24,
+      "latency_cycles": 5,
+      "discarded": false,
+      "data_hex": "50D",
+      "data_dec": 1293
+    },
+    {
+      "seq": 4,
+      "channel": 1,
+      "channel_name": "current",
+      "start_cycle": 25,
+      "done_cycle": 30,
+      "latency_cycles": 5,
+      "discarded": true,
+      "data_hex": "BA9",
+      "data_dec": 2985
+    },
+    {
+      "seq": 5,
+      "channel": 1,
+      "channel_name": "current",
+      "start_cycle": 31,
+      "done_cycle": 36,
+      "latency_cycles": 5,
+      "discarded": false,
+      "data_hex": "0C8",
+      "data_dec": 200
+    },
+    {
+      "seq": 6,
+      "channel": 1,
+      "channel_name": "current",
+      "start_cycle": 37,
+      "done_cycle": 42,
+      "latency_cycles": 5,
+      "discarded": false,
+      "data_hex": "12C",
+      "data_dec": 300
+    },
+    {
+      "seq": 7,
+      "channel": 1,
+      "channel_name": "current",
+      "start_cycle": 43,
+      "done_cycle": 48,
+      "latency_cycles": 5,
+      "discarded": false,
+      "data_hex": "190",
+      "data_dec": 400
+    }
+  ],
+  "current_samples": [
+    {
+      "beat": 1,
+      "cycle": 18,
+      "data_hex": "064",
+      "data_dec": 100
+    },
+    {
+      "beat": 2,
+      "cycle": 36,
+      "data_hex": "0C8",
+      "data_dec": 200
+    },
+    {
+      "beat": 3,
+      "cycle": 42,
+      "data_hex": "12C",
+      "data_dec": 300
+    },
+    {
+      "beat": 4,
+      "cycle": 48,
+      "data_hex": "190",
+      "data_dec": 400
+    }
+  ],
+  "handshakes": {
+    "patrol_request": [
+      {
+        "cycle": 12,
+        "acknowledged": false
+      }
+    ],
+    "patrol_latch": [
+      {
+        "cycle": 18
+      }
+    ],
+    "adc_start": [
+      {
+        "cycle": 7,
+        "channel": 1,
+        "discarded": true
+      },
+      {
+        "cycle": 13,
+        "channel": 1,
+        "discarded": false
+      },
+      {
+        "cycle": 19,
+        "channel": 0,
+        "discarded": false
+      },
+      {
+        "cycle": 25,
+        "channel": 1,
+        "discarded": true
+      },
+      {
+        "cycle": 31,
+        "channel": 1,
+        "discarded": false
+      },
+      {
+        "cycle": 37,
+        "channel": 1,
+        "discarded": false
+      },
+      {
+        "cycle": 43,
+        "channel": 1,
+        "discarded": false
+      }
+    ],
+    "adc_valid": [
+      {
+        "cycle": 12,
+        "channel": 1,
+        "discarded": true,
+        "data_hex": "BAC"
+      },
+      {
+        "cycle": 18,
+        "channel": 1,
+        "discarded": false,
+        "data_hex": "064"
+      },
+      {
+        "cycle": 24,
+        "channel": 0,
+        "discarded": false,
+        "data_hex": "50D"
+      },
+      {
+        "cycle": 30,
+        "channel": 1,
+        "discarded": true,
+        "data_hex": "BA9"
+      },
+      {
+        "cycle": 36,
+        "channel": 1,
+        "discarded": false,
+        "data_hex": "0C8"
+      },
+      {
+        "cycle": 42,
+        "channel": 1,
+        "discarded": false,
+        "data_hex": "12C"
+      },
+      {
+        "cycle": 48,
+        "channel": 1,
+        "discarded": false,
+        "data_hex": "190"
+      }
+    ],
+    "voltage_valid": [
+      {
+        "cycle": 24,
+        "data": 1293
+      }
+    ]
+  },
+  "cycle_trace": [
+    {
+      "cycle": 1,
+      "reset": true,
+      "fsm_state": 0,
+      "fsm_state_name": "IDLE",
+      "busy": false,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 0,
+        "valid": false,
+        "discarded_result": false,
+        "data_hex": "000",
+        "data_dec": 0
+      },
+      "sample_count": 0,
+      "accumulator_sum": 0,
+      "voltage": {
+        "valid": false,
+        "data_hex": "000",
+        "data_dec": 0
+      },
+      "discard_count": 0
+    },
+    {
+      "cycle": 2,
+      "reset": true,
+      "fsm_state": 0,
+      "fsm_state_name": "IDLE",
+      "busy": false,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 1,
+        "valid": false,
+        "discarded_result": false,
+        "data_hex": "000",
+        "data_dec": 0
+      },
+      "sample_count": 0,
+      "accumulator_sum": 0,
+      "voltage": {
+        "valid": false,
+        "data_hex": "000",
+        "data_dec": 0
+      },
+      "discard_count": 0
+    },
+    {
+      "cycle": 3,
+      "reset": true,
+      "fsm_state": 0,
+      "fsm_state_name": "IDLE",
+      "busy": false,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 1,
+        "valid": false,
+        "discarded_result": false,
+        "data_hex": "000",
+        "data_dec": 0
+      },
+      "sample_count": 0,
+      "accumulator_sum": 0,
+      "voltage": {
+        "valid": false,
+        "data_hex": "000",
+        "data_dec": 0
+      },
+      "discard_count": 0
+    },
+    {
+      "cycle": 4,
+      "reset": true,
+      "fsm_state": 0,
+      "fsm_state_name": "IDLE",
+      "busy": false,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 1,
+        "valid": false,
+        "discarded_result": false,
+        "data_hex": "000",
+        "data_dec": 0
+      },
+      "sample_count": 0,
+      "accumulator_sum": 0,
+      "voltage": {
+        "valid": false,
+        "data_hex": "000",
+        "data_dec": 0
+      },
+      "discard_count": 0
+    },
+    {
+      "cycle": 5,
+      "reset": false,
+      "fsm_state": 0,
+      "fsm_state_name": "IDLE",
+      "busy": false,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 1,
+        "valid": false,
+        "discarded_result": false,
+        "data_hex": "000",
+        "data_dec": 0
+      },
+      "sample_count": 0,
+      "accumulator_sum": 0,
+      "voltage": {
+        "valid": false,
+        "data_hex": "000",
+        "data_dec": 0
+      },
+      "discard_count": 0
+    },
+    {
+      "cycle": 6,
+      "reset": false,
+      "fsm_state": 0,
+      "fsm_state_name": "IDLE",
+      "busy": false,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 1,
+        "valid": false,
+        "discarded_result": false,
+        "data_hex": "000",
+        "data_dec": 0
+      },
+      "sample_count": 0,
+      "accumulator_sum": 0,
+      "voltage": {
+        "valid": false,
+        "data_hex": "000",
+        "data_dec": 0
+      },
+      "discard_count": 0
+    },
+    {
+      "cycle": 7,
+      "reset": false,
+      "fsm_state": 1,
+      "fsm_state_name": "CURRENT_DISCARD",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": true,
+        "channel": 1,
+        "valid": false,
+        "discarded_result": false,
+        "data_hex": "000",
+        "data_dec": 0
+      },
+      "sample_count": 0,
+      "accumulator_sum": 0,
+      "voltage": {
+        "valid": false,
+        "data_hex": "000",
+        "data_dec": 0
+      },
+      "discard_count": 0
+    },
+    {
+      "cycle": 8,
+      "reset": false,
+      "fsm_state": 1,
+      "fsm_state_name": "CURRENT_DISCARD",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 1,
+        "valid": false,
+        "discarded_result": true,
+        "data_hex": "000",
+        "data_dec": 0
+      },
+      "sample_count": 0,
+      "accumulator_sum": 0,
+      "voltage": {
+        "valid": false,
+        "data_hex": "000",
+        "data_dec": 0
+      },
+      "discard_count": 0
+    },
+    {
+      "cycle": 9,
+      "reset": false,
+      "fsm_state": 1,
+      "fsm_state_name": "CURRENT_DISCARD",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 1,
+        "valid": false,
+        "discarded_result": true,
+        "data_hex": "000",
+        "data_dec": 0
+      },
+      "sample_count": 0,
+      "accumulator_sum": 0,
+      "voltage": {
+        "valid": false,
+        "data_hex": "000",
+        "data_dec": 0
+      },
+      "discard_count": 0
+    },
+    {
+      "cycle": 10,
+      "reset": false,
+      "fsm_state": 1,
+      "fsm_state_name": "CURRENT_DISCARD",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 1,
+        "valid": false,
+        "discarded_result": true,
+        "data_hex": "000",
+        "data_dec": 0
+      },
+      "sample_count": 0,
+      "accumulator_sum": 0,
+      "voltage": {
+        "valid": false,
+        "data_hex": "000",
+        "data_dec": 0
+      },
+      "discard_count": 0
+    },
+    {
+      "cycle": 11,
+      "reset": false,
+      "fsm_state": 1,
+      "fsm_state_name": "CURRENT_DISCARD",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 1,
+        "valid": false,
+        "discarded_result": true,
+        "data_hex": "000",
+        "data_dec": 0
+      },
+      "sample_count": 0,
+      "accumulator_sum": 0,
+      "voltage": {
+        "valid": false,
+        "data_hex": "000",
+        "data_dec": 0
+      },
+      "discard_count": 0
+    },
+    {
+      "cycle": 12,
+      "reset": false,
+      "fsm_state": 1,
+      "fsm_state_name": "CURRENT_DISCARD",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 1,
+        "valid": true,
+        "discarded_result": true,
+        "data_hex": "BAC",
+        "data_dec": 2988
+      },
+      "sample_count": 0,
+      "accumulator_sum": 0,
+      "voltage": {
+        "valid": false,
+        "data_hex": "000",
+        "data_dec": 0
+      },
+      "discard_count": 0
+    },
+    {
+      "cycle": 13,
+      "reset": false,
+      "fsm_state": 2,
+      "fsm_state_name": "CURRENT_REAL",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": true,
+        "channel": 1,
+        "valid": false,
+        "discarded_result": true,
+        "data_hex": "BAC",
+        "data_dec": 2988
+      },
+      "sample_count": 0,
+      "accumulator_sum": 0,
+      "voltage": {
+        "valid": false,
+        "data_hex": "000",
+        "data_dec": 0
+      },
+      "discard_count": 1
+    },
+    {
+      "cycle": 14,
+      "reset": false,
+      "fsm_state": 2,
+      "fsm_state_name": "CURRENT_REAL",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 1,
+        "valid": false,
+        "discarded_result": false,
+        "data_hex": "BAC",
+        "data_dec": 2988
+      },
+      "sample_count": 0,
+      "accumulator_sum": 0,
+      "voltage": {
+        "valid": false,
+        "data_hex": "000",
+        "data_dec": 0
+      },
+      "discard_count": 1
+    },
+    {
+      "cycle": 15,
+      "reset": false,
+      "fsm_state": 2,
+      "fsm_state_name": "CURRENT_REAL",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 1,
+        "valid": false,
+        "discarded_result": false,
+        "data_hex": "BAC",
+        "data_dec": 2988
+      },
+      "sample_count": 0,
+      "accumulator_sum": 0,
+      "voltage": {
+        "valid": false,
+        "data_hex": "000",
+        "data_dec": 0
+      },
+      "discard_count": 1
+    },
+    {
+      "cycle": 16,
+      "reset": false,
+      "fsm_state": 2,
+      "fsm_state_name": "CURRENT_REAL",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 1,
+        "valid": false,
+        "discarded_result": false,
+        "data_hex": "BAC",
+        "data_dec": 2988
+      },
+      "sample_count": 0,
+      "accumulator_sum": 0,
+      "voltage": {
+        "valid": false,
+        "data_hex": "000",
+        "data_dec": 0
+      },
+      "discard_count": 1
+    },
+    {
+      "cycle": 17,
+      "reset": false,
+      "fsm_state": 2,
+      "fsm_state_name": "CURRENT_REAL",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": true,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 1,
+        "valid": false,
+        "discarded_result": false,
+        "data_hex": "BAC",
+        "data_dec": 2988
+      },
+      "sample_count": 0,
+      "accumulator_sum": 0,
+      "voltage": {
+        "valid": false,
+        "data_hex": "000",
+        "data_dec": 0
+      },
+      "discard_count": 1
+    },
+    {
+      "cycle": 18,
+      "reset": false,
+      "fsm_state": 2,
+      "fsm_state_name": "CURRENT_REAL",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": true,
+        "pending": true
+      },
+      "adc": {
+        "start": false,
+        "channel": 1,
+        "valid": true,
+        "discarded_result": false,
+        "data_hex": "064",
+        "data_dec": 100
+      },
+      "sample_count": 0,
+      "accumulator_sum": 0,
+      "voltage": {
+        "valid": false,
+        "data_hex": "000",
+        "data_dec": 0
+      },
+      "discard_count": 1
+    },
+    {
+      "cycle": 19,
+      "reset": false,
+      "fsm_state": 3,
+      "fsm_state_name": "VOLTAGE_REAL",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": true,
+        "channel": 0,
+        "valid": false,
+        "discarded_result": false,
+        "data_hex": "064",
+        "data_dec": 100
+      },
+      "sample_count": 1,
+      "accumulator_sum": 100,
+      "voltage": {
+        "valid": false,
+        "data_hex": "000",
+        "data_dec": 0
+      },
+      "discard_count": 1
+    },
+    {
+      "cycle": 20,
+      "reset": false,
+      "fsm_state": 3,
+      "fsm_state_name": "VOLTAGE_REAL",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 0,
+        "valid": false,
+        "discarded_result": false,
+        "data_hex": "064",
+        "data_dec": 100
+      },
+      "sample_count": 1,
+      "accumulator_sum": 100,
+      "voltage": {
+        "valid": false,
+        "data_hex": "000",
+        "data_dec": 0
+      },
+      "discard_count": 1
+    },
+    {
+      "cycle": 21,
+      "reset": false,
+      "fsm_state": 3,
+      "fsm_state_name": "VOLTAGE_REAL",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 0,
+        "valid": false,
+        "discarded_result": false,
+        "data_hex": "064",
+        "data_dec": 100
+      },
+      "sample_count": 1,
+      "accumulator_sum": 100,
+      "voltage": {
+        "valid": false,
+        "data_hex": "000",
+        "data_dec": 0
+      },
+      "discard_count": 1
+    },
+    {
+      "cycle": 22,
+      "reset": false,
+      "fsm_state": 3,
+      "fsm_state_name": "VOLTAGE_REAL",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 0,
+        "valid": false,
+        "discarded_result": false,
+        "data_hex": "064",
+        "data_dec": 100
+      },
+      "sample_count": 1,
+      "accumulator_sum": 100,
+      "voltage": {
+        "valid": false,
+        "data_hex": "000",
+        "data_dec": 0
+      },
+      "discard_count": 1
+    },
+    {
+      "cycle": 23,
+      "reset": false,
+      "fsm_state": 3,
+      "fsm_state_name": "VOLTAGE_REAL",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 0,
+        "valid": false,
+        "discarded_result": false,
+        "data_hex": "064",
+        "data_dec": 100
+      },
+      "sample_count": 1,
+      "accumulator_sum": 100,
+      "voltage": {
+        "valid": false,
+        "data_hex": "000",
+        "data_dec": 0
+      },
+      "discard_count": 1
+    },
+    {
+      "cycle": 24,
+      "reset": false,
+      "fsm_state": 3,
+      "fsm_state_name": "VOLTAGE_REAL",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 0,
+        "valid": true,
+        "discarded_result": false,
+        "data_hex": "50D",
+        "data_dec": 1293
+      },
+      "sample_count": 1,
+      "accumulator_sum": 100,
+      "voltage": {
+        "valid": false,
+        "data_hex": "000",
+        "data_dec": 0
+      },
+      "discard_count": 1
+    },
+    {
+      "cycle": 25,
+      "reset": false,
+      "fsm_state": 1,
+      "fsm_state_name": "CURRENT_DISCARD",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": true,
+        "channel": 1,
+        "valid": false,
+        "discarded_result": false,
+        "data_hex": "50D",
+        "data_dec": 1293
+      },
+      "sample_count": 1,
+      "accumulator_sum": 100,
+      "voltage": {
+        "valid": true,
+        "data_hex": "50D",
+        "data_dec": 1293
+      },
+      "discard_count": 1
+    },
+    {
+      "cycle": 26,
+      "reset": false,
+      "fsm_state": 1,
+      "fsm_state_name": "CURRENT_DISCARD",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 1,
+        "valid": false,
+        "discarded_result": true,
+        "data_hex": "50D",
+        "data_dec": 1293
+      },
+      "sample_count": 1,
+      "accumulator_sum": 100,
+      "voltage": {
+        "valid": true,
+        "data_hex": "50D",
+        "data_dec": 1293
+      },
+      "discard_count": 1
+    },
+    {
+      "cycle": 27,
+      "reset": false,
+      "fsm_state": 1,
+      "fsm_state_name": "CURRENT_DISCARD",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 1,
+        "valid": false,
+        "discarded_result": true,
+        "data_hex": "50D",
+        "data_dec": 1293
+      },
+      "sample_count": 1,
+      "accumulator_sum": 100,
+      "voltage": {
+        "valid": true,
+        "data_hex": "50D",
+        "data_dec": 1293
+      },
+      "discard_count": 1
+    },
+    {
+      "cycle": 28,
+      "reset": false,
+      "fsm_state": 1,
+      "fsm_state_name": "CURRENT_DISCARD",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 1,
+        "valid": false,
+        "discarded_result": true,
+        "data_hex": "50D",
+        "data_dec": 1293
+      },
+      "sample_count": 1,
+      "accumulator_sum": 100,
+      "voltage": {
+        "valid": true,
+        "data_hex": "50D",
+        "data_dec": 1293
+      },
+      "discard_count": 1
+    },
+    {
+      "cycle": 29,
+      "reset": false,
+      "fsm_state": 1,
+      "fsm_state_name": "CURRENT_DISCARD",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 1,
+        "valid": false,
+        "discarded_result": true,
+        "data_hex": "50D",
+        "data_dec": 1293
+      },
+      "sample_count": 1,
+      "accumulator_sum": 100,
+      "voltage": {
+        "valid": true,
+        "data_hex": "50D",
+        "data_dec": 1293
+      },
+      "discard_count": 1
+    },
+    {
+      "cycle": 30,
+      "reset": false,
+      "fsm_state": 1,
+      "fsm_state_name": "CURRENT_DISCARD",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 1,
+        "valid": true,
+        "discarded_result": true,
+        "data_hex": "BA9",
+        "data_dec": 2985
+      },
+      "sample_count": 1,
+      "accumulator_sum": 100,
+      "voltage": {
+        "valid": true,
+        "data_hex": "50D",
+        "data_dec": 1293
+      },
+      "discard_count": 1
+    },
+    {
+      "cycle": 31,
+      "reset": false,
+      "fsm_state": 2,
+      "fsm_state_name": "CURRENT_REAL",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": true,
+        "channel": 1,
+        "valid": false,
+        "discarded_result": true,
+        "data_hex": "BA9",
+        "data_dec": 2985
+      },
+      "sample_count": 1,
+      "accumulator_sum": 100,
+      "voltage": {
+        "valid": true,
+        "data_hex": "50D",
+        "data_dec": 1293
+      },
+      "discard_count": 2
+    },
+    {
+      "cycle": 32,
+      "reset": false,
+      "fsm_state": 2,
+      "fsm_state_name": "CURRENT_REAL",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 1,
+        "valid": false,
+        "discarded_result": false,
+        "data_hex": "BA9",
+        "data_dec": 2985
+      },
+      "sample_count": 1,
+      "accumulator_sum": 100,
+      "voltage": {
+        "valid": true,
+        "data_hex": "50D",
+        "data_dec": 1293
+      },
+      "discard_count": 2
+    },
+    {
+      "cycle": 33,
+      "reset": false,
+      "fsm_state": 2,
+      "fsm_state_name": "CURRENT_REAL",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 1,
+        "valid": false,
+        "discarded_result": false,
+        "data_hex": "BA9",
+        "data_dec": 2985
+      },
+      "sample_count": 1,
+      "accumulator_sum": 100,
+      "voltage": {
+        "valid": true,
+        "data_hex": "50D",
+        "data_dec": 1293
+      },
+      "discard_count": 2
+    },
+    {
+      "cycle": 34,
+      "reset": false,
+      "fsm_state": 2,
+      "fsm_state_name": "CURRENT_REAL",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 1,
+        "valid": false,
+        "discarded_result": false,
+        "data_hex": "BA9",
+        "data_dec": 2985
+      },
+      "sample_count": 1,
+      "accumulator_sum": 100,
+      "voltage": {
+        "valid": true,
+        "data_hex": "50D",
+        "data_dec": 1293
+      },
+      "discard_count": 2
+    },
+    {
+      "cycle": 35,
+      "reset": false,
+      "fsm_state": 2,
+      "fsm_state_name": "CURRENT_REAL",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 1,
+        "valid": false,
+        "discarded_result": false,
+        "data_hex": "BA9",
+        "data_dec": 2985
+      },
+      "sample_count": 1,
+      "accumulator_sum": 100,
+      "voltage": {
+        "valid": true,
+        "data_hex": "50D",
+        "data_dec": 1293
+      },
+      "discard_count": 2
+    },
+    {
+      "cycle": 36,
+      "reset": false,
+      "fsm_state": 2,
+      "fsm_state_name": "CURRENT_REAL",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 1,
+        "valid": true,
+        "discarded_result": false,
+        "data_hex": "0C8",
+        "data_dec": 200
+      },
+      "sample_count": 1,
+      "accumulator_sum": 100,
+      "voltage": {
+        "valid": true,
+        "data_hex": "50D",
+        "data_dec": 1293
+      },
+      "discard_count": 2
+    },
+    {
+      "cycle": 37,
+      "reset": false,
+      "fsm_state": 2,
+      "fsm_state_name": "CURRENT_REAL",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": true,
+        "channel": 1,
+        "valid": false,
+        "discarded_result": false,
+        "data_hex": "0C8",
+        "data_dec": 200
+      },
+      "sample_count": 2,
+      "accumulator_sum": 300,
+      "voltage": {
+        "valid": true,
+        "data_hex": "50D",
+        "data_dec": 1293
+      },
+      "discard_count": 2
+    },
+    {
+      "cycle": 38,
+      "reset": false,
+      "fsm_state": 2,
+      "fsm_state_name": "CURRENT_REAL",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 1,
+        "valid": false,
+        "discarded_result": false,
+        "data_hex": "0C8",
+        "data_dec": 200
+      },
+      "sample_count": 2,
+      "accumulator_sum": 300,
+      "voltage": {
+        "valid": true,
+        "data_hex": "50D",
+        "data_dec": 1293
+      },
+      "discard_count": 2
+    },
+    {
+      "cycle": 39,
+      "reset": false,
+      "fsm_state": 2,
+      "fsm_state_name": "CURRENT_REAL",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 1,
+        "valid": false,
+        "discarded_result": false,
+        "data_hex": "0C8",
+        "data_dec": 200
+      },
+      "sample_count": 2,
+      "accumulator_sum": 300,
+      "voltage": {
+        "valid": true,
+        "data_hex": "50D",
+        "data_dec": 1293
+      },
+      "discard_count": 2
+    },
+    {
+      "cycle": 40,
+      "reset": false,
+      "fsm_state": 2,
+      "fsm_state_name": "CURRENT_REAL",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 1,
+        "valid": false,
+        "discarded_result": false,
+        "data_hex": "0C8",
+        "data_dec": 200
+      },
+      "sample_count": 2,
+      "accumulator_sum": 300,
+      "voltage": {
+        "valid": true,
+        "data_hex": "50D",
+        "data_dec": 1293
+      },
+      "discard_count": 2
+    },
+    {
+      "cycle": 41,
+      "reset": false,
+      "fsm_state": 2,
+      "fsm_state_name": "CURRENT_REAL",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 1,
+        "valid": false,
+        "discarded_result": false,
+        "data_hex": "0C8",
+        "data_dec": 200
+      },
+      "sample_count": 2,
+      "accumulator_sum": 300,
+      "voltage": {
+        "valid": true,
+        "data_hex": "50D",
+        "data_dec": 1293
+      },
+      "discard_count": 2
+    },
+    {
+      "cycle": 42,
+      "reset": false,
+      "fsm_state": 2,
+      "fsm_state_name": "CURRENT_REAL",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 1,
+        "valid": true,
+        "discarded_result": false,
+        "data_hex": "12C",
+        "data_dec": 300
+      },
+      "sample_count": 2,
+      "accumulator_sum": 300,
+      "voltage": {
+        "valid": true,
+        "data_hex": "50D",
+        "data_dec": 1293
+      },
+      "discard_count": 2
+    },
+    {
+      "cycle": 43,
+      "reset": false,
+      "fsm_state": 2,
+      "fsm_state_name": "CURRENT_REAL",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": true,
+        "channel": 1,
+        "valid": false,
+        "discarded_result": false,
+        "data_hex": "12C",
+        "data_dec": 300
+      },
+      "sample_count": 3,
+      "accumulator_sum": 600,
+      "voltage": {
+        "valid": true,
+        "data_hex": "50D",
+        "data_dec": 1293
+      },
+      "discard_count": 2
+    },
+    {
+      "cycle": 44,
+      "reset": false,
+      "fsm_state": 2,
+      "fsm_state_name": "CURRENT_REAL",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 1,
+        "valid": false,
+        "discarded_result": false,
+        "data_hex": "12C",
+        "data_dec": 300
+      },
+      "sample_count": 3,
+      "accumulator_sum": 600,
+      "voltage": {
+        "valid": true,
+        "data_hex": "50D",
+        "data_dec": 1293
+      },
+      "discard_count": 2
+    },
+    {
+      "cycle": 45,
+      "reset": false,
+      "fsm_state": 2,
+      "fsm_state_name": "CURRENT_REAL",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 1,
+        "valid": false,
+        "discarded_result": false,
+        "data_hex": "12C",
+        "data_dec": 300
+      },
+      "sample_count": 3,
+      "accumulator_sum": 600,
+      "voltage": {
+        "valid": true,
+        "data_hex": "50D",
+        "data_dec": 1293
+      },
+      "discard_count": 2
+    },
+    {
+      "cycle": 46,
+      "reset": false,
+      "fsm_state": 2,
+      "fsm_state_name": "CURRENT_REAL",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 1,
+        "valid": false,
+        "discarded_result": false,
+        "data_hex": "12C",
+        "data_dec": 300
+      },
+      "sample_count": 3,
+      "accumulator_sum": 600,
+      "voltage": {
+        "valid": true,
+        "data_hex": "50D",
+        "data_dec": 1293
+      },
+      "discard_count": 2
+    },
+    {
+      "cycle": 47,
+      "reset": false,
+      "fsm_state": 2,
+      "fsm_state_name": "CURRENT_REAL",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 1,
+        "valid": false,
+        "discarded_result": false,
+        "data_hex": "12C",
+        "data_dec": 300
+      },
+      "sample_count": 3,
+      "accumulator_sum": 600,
+      "voltage": {
+        "valid": true,
+        "data_hex": "50D",
+        "data_dec": 1293
+      },
+      "discard_count": 2
+    },
+    {
+      "cycle": 48,
+      "reset": false,
+      "fsm_state": 2,
+      "fsm_state_name": "CURRENT_REAL",
+      "busy": true,
+      "done": false,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 1,
+        "valid": true,
+        "discarded_result": false,
+        "data_hex": "190",
+        "data_dec": 400
+      },
+      "sample_count": 3,
+      "accumulator_sum": 600,
+      "voltage": {
+        "valid": true,
+        "data_hex": "50D",
+        "data_dec": 1293
+      },
+      "discard_count": 2
+    },
+    {
+      "cycle": 49,
+      "reset": false,
+      "fsm_state": 0,
+      "fsm_state_name": "IDLE",
+      "busy": false,
+      "done": true,
+      "patrol": {
+        "request": false,
+        "acknowledged": false,
+        "pending": false
+      },
+      "adc": {
+        "start": false,
+        "channel": 1,
+        "valid": false,
+        "discarded_result": false,
+        "data_hex": "190",
+        "data_dec": 400
+      },
+      "sample_count": 4,
+      "accumulator_sum": 1000,
+      "voltage": {
+        "valid": true,
+        "data_hex": "50D",
+        "data_dec": 1293
+      },
+      "discard_count": 2
+    }
+  ],
+  "tb_checks": [
+    {
+      "name": "four_valid_current_samples",
+      "pass": true,
+      "detail": "scnt=4,adc_real=4"
+    },
+    {
+      "name": "exact_average_matches_sum",
+      "pass": true,
+      "detail": "sum=1000,avg_q=250,avg_r=0,exp_q=250,exp_r=0"
+    },
+    {
+      "name": "patrol_voltage_delivered",
+      "pass": true,
+      "detail": "vv=1,exp=50d,got=50d,vreal=1"
+    },
+    {
+      "name": "discard_count_one_or_two_with_patrol",
+      "pass": true,
+      "detail": "obs=2,dut=2"
+    },
+    {
+      "name": "patrol_request_serviced",
+      "pass": true,
+      "detail": "req=12,ackcyc=18,vdone=24"
+    },
+    {
+      "name": "adc_conversions_no_overlap",
+      "pass": true,
+      "detail": "faults=0,total=7"
+    }
+  ],
+  "parse_warnings": [],
+  "stdout_tail": "@@LCYC c=47 rst=0 st=2 busy=1 done=0 vr=0 vack=0 vpend=0 as=0 ac=1 av=0 adisc=0 ad=12c scnt=3 sum=600 vv=1 vd=50d dsc=2\n@@LCYC c=48 rst=0 st=2 busy=1 done=0 vr=0 vack=0 vpend=0 as=0 ac=1 av=1 adisc=0 ad=190 scnt=3 sum=600 vv=1 vd=50d dsc=2\n@@LCDONE seq=7 ch=1 cyc=48 disc=0 data=190\n@@LCSAMP cyc=48 idx=4 data=190\n@@LCYC c=49 rst=0 st=0 busy=0 done=1 vr=0 vack=0 vpend=0 as=0 ac=1 av=0 adisc=0 ad=190 scnt=4 sum=1000 vv=1 vd=50d dsc=2\n@@LCHECK name=four_valid_current_samples pass=1 detail=scnt=4,adc_real=4\n@@LCHECK name=exact_average_matches_sum pass=1 detail=sum=1000,avg_q=250,avg_r=0,exp_q=250,exp_r=0\n@@LCHECK name=patrol_voltage_delivered pass=1 detail=vv=1,exp=50d,got=50d,vreal=1\n@@LCHECK name=discard_count_one_or_two_with_patrol pass=1 detail=obs=2,dut=2\n@@LCHECK name=patrol_request_serviced pass=1 detail=req=12,ackcyc=18,vdone=24\n@@LCHECK name=adc_conversions_no_overlap pass=1 detail=faults=0,total=7\n@@LEND result=OK cyc=49 sum=1000 avg_q=250 avg_r=0 vdata=1293 vvalid=1 disc=2 vreq_cyc=12 vack_cyc=18 vdone_cyc=24",
+  "toolchain": {
+    "iverilog": "Icarus Verilog version 11.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 11.0 (stable) ()",
+    "compile_command": "/workspace/.tools/ivlroot/usr/bin/iverilog -g2012 -Wall -o /workspace/build/leak_n03c90vl/leak.vvp /workspace/rtl/leak_measure_ctrl.v /workspace/sim/leak_adc_model.v /workspace/sim/tb_leak.v",
+    "run_command": "/workspace/.tools/ivlroot/usr/bin/vvp /workspace/build/leak_n03c90vl/leak.vvp +adc_delay=4 +vreq_cycle=12 +i0=100 +i1=200 +i2=300 +i3=400",
+    "compile_warnings": "warning: Some design elements have no explicit time unit and/or\n       : time precision. This may cause confusing timing results.\n       : Affected design elements are:\n       :   -- module leak_adc_model declared here: /workspace/sim/leak_adc_model.v:24\n       :   -- module leak_measure_ctrl declared here: /workspace/rtl/leak_measure_ctrl.v:44",
+    "run_stderr": "",
+    "returncode": 0,
+    "elapsed_sec": 0.021,
+    "workdir": null
+  }
+}

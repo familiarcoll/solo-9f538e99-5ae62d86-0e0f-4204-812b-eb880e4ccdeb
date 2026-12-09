@@ -1,6 +1,6 @@
 {
-  "started_utc": "2026-12-08T16:26:46.775800+00:00",
-  "finished_utc": "2026-12-08T16:26:47.532282+00:00",
+  "started_utc": "2026-12-09T04:52:14.778136+00:00",
+  "finished_utc": "2026-12-09T04:52:15.823724+00:00",
   "matrix": [
     {
       "label": "default",
@@ -21,7 +21,7 @@
       "fairness_max_other": 2,
       "fairness_pass": true,
       "all_checks_pass": true,
-      "elapsed_sec": 0.019
+      "elapsed_sec": 0.025
     },
     {
       "label": "fast_zero",
@@ -63,7 +63,7 @@
       "fairness_max_other": 2,
       "fairness_pass": true,
       "all_checks_pass": true,
-      "elapsed_sec": 0.019
+      "elapsed_sec": 0.017
     },
     {
       "label": "small",
@@ -84,7 +84,7 @@
       "fairness_max_other": 2,
       "fairness_pass": true,
       "all_checks_pass": true,
-      "elapsed_sec": 0.023
+      "elapsed_sec": 0.018
     },
     {
       "label": "medium",
@@ -105,7 +105,7 @@
       "fairness_max_other": 2,
       "fairness_pass": true,
       "all_checks_pass": true,
-      "elapsed_sec": 0.024
+      "elapsed_sec": 0.017
     },
     {
       "label": "long",
@@ -126,7 +126,7 @@
       "fairness_max_other": 2,
       "fairness_pass": true,
       "all_checks_pass": true,
-      "elapsed_sec": 0.029
+      "elapsed_sec": 0.024
     },
     {
       "label": "very_long",
@@ -147,7 +147,7 @@
       "fairness_max_other": 2,
       "fairness_pass": true,
       "all_checks_pass": true,
-      "elapsed_sec": 0.039
+      "elapsed_sec": 0.031
     }
   ],
   "asymmetric": {
@@ -285,7 +285,7 @@
   "yosys": {
     "rc": 0,
     "pass": true,
-    "stdout_tail": "[PASS] no $latch / $_DLATCH_* cells in stat output\n[PASS] no 'latch inferred' warnings (2 'No latch inferred' notes)\n[INFO] edge-sensitive flip-flop cells counted in stat: 85\n    $_SDFFE_PP0P_: 84\n    $_SDFF_PP0_: 1\nRESULT: PASS — no unexpected latches",
+    "stdout_tail": "[INFO] edge-sensitive flip-flop cells counted in stat: 56\n    $_SDFFE_PP0P_: 52\n    $_SDFFE_PP1P_: 1\n    $_SDFF_PP0_: 3\nRESULT: PASS — no unexpected latches\n== Both modules synthesized latch-free ==",
     "latch_free": true,
     "check_problems_zero": true
   },

@@ -1,0 +1,61 @@
+{
+  "started_utc": "2026-12-09T04:52:03.020115+00:00",
+  "finished_utc": "2026-12-09T04:52:14.723425+00:00",
+  "budget_cycles": 26,
+  "global_worst_latency_cycles": 23,
+  "sweep": [
+    {
+      "adc_delay": 0,
+      "serviced_requests": 15,
+      "worst_latency_cycles": 14,
+      "worst_latency_request_cycle": 1,
+      "first_unserviced_cycle": 16,
+      "budget": 26,
+      "within_budget": true
+    },
+    {
+      "adc_delay": 1,
+      "serviced_requests": 15,
+      "worst_latency_cycles": 14,
+      "worst_latency_request_cycle": 1,
+      "first_unserviced_cycle": 16,
+      "budget": 26,
+      "within_budget": true
+    },
+    {
+      "adc_delay": 2,
+      "serviced_requests": 20,
+      "worst_latency_cycles": 17,
+      "worst_latency_request_cycle": 1,
+      "first_unserviced_cycle": 21,
+      "budget": 26,
+      "within_budget": true
+    },
+    {
+      "adc_delay": 3,
+      "serviced_requests": 25,
+      "worst_latency_cycles": 20,
+      "worst_latency_request_cycle": 1,
+      "first_unserviced_cycle": 26,
+      "budget": 26,
+      "within_budget": true
+    },
+    {
+      "adc_delay": 4,
+      "serviced_requests": 30,
+      "worst_latency_cycles": 23,
+      "worst_latency_request_cycle": 1,
+      "first_unserviced_cycle": 31,
+      "budget": 26,
+      "within_budget": true
+    }
+  ],
+  "yosys": {
+    "rc": 0,
+    "pass": true,
+    "latch_free": true,
+    "check_problems_zero": true
+  },
+  "failures": [],
+  "overall_pass": true
+}

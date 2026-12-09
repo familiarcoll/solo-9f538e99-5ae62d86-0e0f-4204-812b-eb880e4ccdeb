@@ -876,6 +876,6 @@ Dumping module `\adc_sample_ctrl'.
      $_XNOR_                        10
      $_XOR_                         79
 
-End of script. Logfile hash: cd02041dab, CPU: user 0.34s system 0.01s, MEM: 20.32 MB peak
+End of script. Logfile hash: cd02041dab, CPU: user 0.31s system 0.01s, MEM: 20.20 MB peak
 Yosys 0.23 (git sha1 7ce5011c24b)
-Time spent: 23% 23x opt_expr (0 sec), 15% 1x abc (0 sec), ...
+Time spent: 22% 23x opt_expr (0 sec), 15% 1x abc (0 sec), ...

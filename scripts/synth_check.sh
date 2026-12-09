@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# Run Yosys synthesis on rtl/adc_sample_ctrl.v and fail if unexpected latches
-# are inferred.  Writes reports/yosys_synth.log and reports/adc_sample_ctrl_synth.v.
+# Run Yosys synthesis on both RTL modules and fail if unexpected latches are
+# inferred.  Writes:
+#   reports/yosys_synth.log       + reports/adc_sample_ctrl_synth.v
+#   reports/leak_yosys_synth.log  + reports/leak_measure_ctrl_synth.v
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -25,6 +27,12 @@ echo "== Using Yosys: ${YOSYS} =="
 "${YOSYS}" -V
 
 # Full synth (includes ABC mapping); berkeley-abc must be on PATH.
+echo "== [1/2] adc_sample_ctrl =="
 "${YOSYS}" -s yosys/synth_check.ys 2>&1 | tee reports/yosys_synth.log
-
 python3 "${SCRIPT_DIR}/check_latches.py" reports/yosys_synth.log
+
+echo "== [2/2] leak_measure_ctrl =="
+"${YOSYS}" -s yosys/leak_synth_check.ys 2>&1 | tee reports/leak_yosys_synth.log
+python3 "${SCRIPT_DIR}/check_latches.py" reports/leak_yosys_synth.log
+
+echo "== Both modules synthesized latch-free =="
